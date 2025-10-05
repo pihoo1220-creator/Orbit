@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orbit Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      border-bottom: 2px solid #444;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #222;
+      padding: 10px;
+    }
+    .tab {
+      cursor: pointer;
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      margin: 0 5px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .tab:hover {
+      background: #555;
+    }
+    .content {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    .active {
+      display: block;
+    }
+    input, button, textarea {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 500px;
+    }
+    button {
+      background-color: #00bfff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #009acd;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #222;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<header>🚀 Orbit Dashboard</header>
+
+<nav>
+  <div class="tab" onclick="showContent('courses')">📚 Courses</div>
+  <div class="tab" onclick="showContent('assignments')">📝 Assignments</div>
+  <div class="tab" onclick="showContent('ai')">🤖 Orbit AI</div>
+</nav>
+
+<div id="courses" class="content active">
+  <h2>Available Courses</h2>
+  <ul>
+    <li>CS101 - Introduction to Computer Science</li>
+    <li>PSY202 - Cognitive Psychology</li>
+    <li>MATH301 - Linear Algebra</li>
+    <li>ENG105 - Academic Writing</li>
+  </ul>
+</div>
+
+<div id="assignments" class="content">
+  <h2>Assignments</h2>
+  <ul>
+    <li>CS101 - Project Proposal (Due: Oct 10)</li>
+    <li>PSY202 - Research Summary (Due: Oct 12)</li>
+    <li>MATH301 - Problem Set 3 (Due: Oct 15)</li>
+  </ul>
+</div>
+
+<div id="ai" class="content">
+  <h2>Orbit AI Mentor 🤖</h2>
+  <p>Your 24/7 AI college mentor that makes college life easier!</p>
+  <textarea placeholder="Ask a question..."></textarea>
+  <button onclick="respondAI()">Send</button>
+  <div id="ai-response" style="margin-top:20px;"></div>
+</div>
+
+<script>
+  function showContent(id) {
+    const sections = document.querySelectorAll('.content');
+    sections.forEach(section => section.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function respondAI() {
+    const responseBox = document.getElementById('ai-response');
+    responseBox.innerHTML = "<p><em>Orbit AI:</em> Thanks for your question! I'm here to help you with your academic journey. 😊</p>";
+  }
+</script>
+
+</body>
+</html>
